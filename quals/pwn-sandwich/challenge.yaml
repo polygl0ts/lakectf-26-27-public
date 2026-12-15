@@ -1,0 +1,23 @@
+name: Sandwich
+author: P.Howe
+category: pwn
+description: |-
+  Based on true bugs
+points:
+  min: 100
+  max: 500
+flags:
+  - "EPFL{S4mSung_pl34s3_p4y_m3}"
+files:
+  - sandwich_handout.tar.gz
+service:
+  build: .
+  port: 5007
+  environment:
+    JAIL_CONNS: "6"
+    JAIL_CONNS_PER_IP: "2"
+    JAIL_TIME: "600"
+    JAIL_MEM: "1200M"
+    JAIL_CPU: "1200"
+    JAIL_PIDS: "32"
+    JAIL_TMP_SIZE: "64M"

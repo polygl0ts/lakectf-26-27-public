@@ -1,0 +1,29 @@
+services:
+  heavenly-infiltrators:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "5002:5000"
+    environment:
+      JAIL_CONNS: "16"
+      JAIL_CONNS_PER_IP: "2"
+      # this might be a tad bit rude, a 30s proof of work is just to piss people off
+      JAIL_POW: "50000"
+      JAIL_TIME: "60"
+      JAIL_MEM: "256M"
+      JAIL_PIDS: "20"
+      JAIL_CPU: "1000"
+      JAIL_TMP_SIZE: "16777216"
+      JAIL_ENV_PYTHONUNBUFFERED: "1"
+    cap_drop:
+      - all
+    cap_add:
+      - chown
+      - setuid
+      - setgid
+      - sys_admin
+      - mknod
+    security_opt:
+      - apparmor=unconfined
+      - seccomp=unconfined
+      - systempaths=unconfined

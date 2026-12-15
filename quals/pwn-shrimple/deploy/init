@@ -1,0 +1,60 @@
+#!/bin/sh
+# same as the rootfs.cpio one, but starts the exploit instead of shell
+
+export PATH=/bin
+
+[ -d /dev ] || mkdir -m 0755 /dev
+[ -d /sys ] || mkdir /sys
+[ -d /proc ] || mkdir /proc
+[ -d /tmp ] || mkdir /tmp
+[ -d /run ] || mkdir /run
+[ -d /root ] || mkdir /root
+[ -d /etc ] || mkdir /etc
+[ -d /home ] || mkdir /home
+
+echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd
+echo 'root:x:0:' > /etc/group
+chmod 644 /etc/passwd
+chmod 644 /etc/group
+
+adduser monkey --disabled-password 2>/dev/null
+
+chown -R root:root /
+chmod 700 -R /root
+chmod 755 /exploit
+
+chown monkey:monkey /home/monkey
+chmod 777 /home/monkey
+chmod 755 /dev
+chmod 777 -R /tmp
+
+mount -t proc -o nodev,noexec,nosuid proc /proc
+mount -t sysfs -o nodev,noexec,nosuid sysfs /sys
+mount -t devtmpfs -o nosuid,mode=0755 udev /dev
+
+mkdir -p /dev/pts
+mkdir -p /var/lock
+mount -t devpts -o noexec,nosuid,gid=5,mode=0620 devpts /dev/pts || true
+sysctl -w net.core.bpf_jit_harden=2
+
+ln -sf /proc/mounts /etc/mtab
+
+echo 1 > /proc/sys/kernel/dmesg_restrict
+echo 2 > /proc/sys/kernel/kptr_restrict
+echo 2 > /proc/sys/kernel/perf_event_paranoid
+
+chmod +s /bin/su
+
+hostname jungle
+
+insmod shrimpler.ko
+
+cd /home/monkey
+
+echo "starting some monkey business..."
+setsid cttyhack setuidgid 1000 /exploit
+
+umount /proc
+umount /sys
+
+poweroff -d 0 -n -f

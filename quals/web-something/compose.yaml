@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      FLAG: "EPFL{y0U_C4N_D0_4_L0T_W1Th_S0M3._4Ls0_Surpr1S3_Js_J41L}"

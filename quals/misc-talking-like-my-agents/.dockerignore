@@ -1,0 +1,10 @@
+*
+!deploy/
+!deploy/vm/
+!deploy/vm/*.py
+!deploy/web/
+!deploy/web/*.py
+!deploy/web/index.html
+!deploy/sender/
+!deploy/sender/sender.asm
+!deploy/sender/sender.bin

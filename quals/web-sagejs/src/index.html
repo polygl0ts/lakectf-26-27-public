@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>index.html - sagejs - Visual Studio Code</title>
+  <link rel="icon" href="https://vscode.dev/static/stable/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://main.vscode-cdn.net/stable/69047191fc427f2f92828279aae1d90d8eeda7ab/out/vs/workbench/workbench.web.main.internal.css">
+  <link rel="stylesheet" href="https://unpkg.com/@vscode/codicons@0.0.46-24/dist/codicon.css">
+  <link rel="stylesheet" href="/vscode-theme.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body aria-label="Visual Studio Code">
+  <div class="monaco-enable-motion modern-ui modern-ui-tabs modern-ui-connected-editor-tabs modern-ui-notifications-dialogs monaco-workbench linux web chromium nopanel noauxiliarybar floating-panels panel-position-bottom panel-alignment-center file-icons-enabled vs-dark static-workbench" role="application" style="grid-template-rows: 35px minmax(0, 1fr) 28px;">
+    <div id="workbench.parts.titlebar" class="part titlebar" role="none" style="height: 35px; background-color: rgb(24, 24, 24); color: rgb(204, 204, 204); --zoom-factor: 1;">
+      <div class="titlebar-container has-center">
+        <div class="titlebar-drag-region"></div>
+        <div class="titlebar-left">
+          <a class="window-appicon" aria-label="Visual Studio Code"></a>
+          <div class="window-controls-container"></div>
+        </div>
+        <div class="titlebar-center">
+          <div class="window-title">
+            <div class="command-center">
+              <div class="monaco-toolbar">
+                <div class="monaco-action-bar">
+                  <ul class="actions-container" role="toolbar">
+                    <li class="action-item disabled menu-entry" role="presentation"><a class="action-label disabled codicon codicon-arrow-left" aria-label="Go Back" aria-disabled="true"></a></li>
+                    <li class="action-item disabled menu-entry" role="presentation"><a class="action-label disabled codicon codicon-arrow-right" aria-label="Go Forward" aria-disabled="true"></a></li>
+                    <li class="action-item command-center-center" role="presentation">
+                      <div class="monaco-toolbar"><div class="monaco-action-bar"><ul class="actions-container" role="toolbar"><li class="action-item command-center-quick-pick compact-mode" role="button"><span class="search-label">sagejs</span></li></ul></div></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="titlebar-right">
+          <div class="action-toolbar-container">
+            <div class="monaco-toolbar">
+              <div class="monaco-action-bar">
+                <ul class="actions-container" role="toolbar" aria-label="Title actions">
+                  <li class="action-item menu-entry" role="presentation"><a class="action-label codicon codicon-layout" aria-label="Customize Layout"></a></li>
+                  <li class="action-item menu-entry" role="presentation"><a class="action-label checked codicon codicon-layout-sidebar-left" aria-label="Primary Side Bar"></a></li>
+                  <li class="action-item menu-entry" role="presentation"><a class="action-label codicon codicon-layout-panel-off" aria-label="Panel"></a></li>
+                  <li class="action-item menu-entry" role="presentation"><a class="action-label codicon codicon-layout-sidebar-right-off" aria-label="Secondary Side Bar"></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="window-controls-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="static-workbench-main" style="grid-template-columns: 48px 250px minmax(0, 1fr);">
+      <div id="workbench.parts.activitybar" class="part activitybar left" role="none" style="--activity-bar-width: 36px; --activity-bar-action-height: 36px; --activity-bar-action-gap: 8px; --activity-bar-icon-size: 24px; background-color: rgb(24, 24, 24);">
+        <div class="content" style="width: 36px; height: 100%;">
+          <div class="menubar compact overflow-menu-only" role="menubar">
+            <div class="menubar-menu-button" role="menuitem" aria-label="Application Menu">
+              <div class="menubar-menu-title toolbar-toggle-more codicon codicon-menubar-more" role="none"></div>
+            </div>
+          </div>
+          <div class="composite-bar">
+            <div class="monaco-action-bar vertical">
+              <ul class="actions-container" role="tablist" aria-label="Active View Switcher">
+                <li class="action-item icon checked" role="tab">
+                  <a class="action-label codicon codicon-files" aria-label="Explorer" style="color: rgb(215, 215, 215);"></a>
+                  <div class="badge"><div class="badge-content"></div></div><div class="active-item-indicator"></div>
+                </li>
+                <li class="action-item icon" role="tab">
+                  <a class="action-label codicon codicon-search" aria-label="Search" style="color: rgb(134, 134, 134);"></a>
+                  <div class="badge"><div class="badge-content"></div></div><div class="active-item-indicator"></div>
+                </li>
+                <li class="action-item icon" role="tab">
+                  <a class="action-label codicon codicon-source-control" aria-label="Source Control" style="color: rgb(134, 134, 134);"></a>
+                  <div class="badge"><div class="badge-content"></div></div><div class="active-item-indicator"></div>
+                </li>
+                <li class="action-item icon" role="tab">
+                  <a class="action-label codicon codicon-debug-alt" aria-label="Run and Debug" style="color: rgb(134, 134, 134);"></a>
+                  <div class="badge"><div class="badge-content"></div></div><div class="active-item-indicator"></div>
+                </li>
+                <li class="action-item icon" role="tab">
+                  <a class="action-label codicon codicon-extensions" aria-label="Extensions" style="color: rgb(134, 134, 134);"></a>
+                  <div class="badge"><div class="badge-content"></div></div><div class="active-item-indicator"></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="activitybar-bottom">
+            <div class="monaco-action-bar vertical">
+              <ul class="actions-container" role="toolbar" aria-label="Manage">
+                <li class="action-item icon" role="button"><a class="action-label codicon codicon-account" aria-label="Accounts" style="color: rgb(134, 134, 134);"></a><div class="badge"><div class="badge-content"></div></div></li>
+                <li class="action-item icon" role="button"><a class="action-label codicon codicon-settings-gear" aria-label="Manage" style="color: rgb(134, 134, 134);"></a><div class="badge"><div class="badge-content"></div></div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="workbench.parts.sidebar" class="part sidebar left pane-composite-part floating-part-outer-top floating-part-outer-bottom" role="none" style="background-color: rgb(24, 24, 24); color: rgb(204, 204, 204); border-right: 1px solid rgb(43, 43, 43);">
+        <div class="composite title has-actions">
+          <div class="title-label"><h2>Explorer</h2></div>
+          <div class="title-actions">
+            <div class="monaco-toolbar"><div class="monaco-action-bar"><ul class="actions-container"><li class="action-item"><a class="action-label codicon codicon-ellipsis"></a></li></ul></div></div>
+          </div>
+        </div>
+        <div class="content">
+          <div id="workbench.view.explorer" class="composite viewlet explorer-viewlet">
+            <div class="monaco-pane-view">
+              <div class="monaco-split-view2 vertical">
+                <div class="sash-container"></div>
+                <div class="monaco-scrollable-element" style="position: relative; overflow: hidden;">
+                  <div class="split-view-container" style="overflow: hidden;">
+                    <div class="split-view-view visible" style="top: 0; height: calc(100% - 56px);">
+                      <div class="pane expanded vertical explorer-folders-view">
+                        <div class="pane-header expanded" role="button" style="height: 22px; color: var(--vscode-sideBarSectionHeader-foreground); background-color: var(--vscode-sideBarSectionHeader-background); border-top: 1px solid var(--vscode-sideBarSectionHeader-border);">
+                          <div class="twisty-container codicon codicon-chevron-down"></div>
+                          <h3 class="title">SAGEJS</h3>
+                        </div>
+                        <div class="pane-body">
+                      <div class="monaco-list mouse-support selection-single show-file-icons" role="tree" aria-label="SAGEJS">
+                            <div class="monaco-scrollable-element">
+                              <div class="monaco-list-rows" style="height: 110px;">
+                            <div class="monaco-list-row focused selected" role="treeitem" style="top: 0; height: 22px; line-height: 22px;">
+                              <div class="monaco-tl-row" style="padding-left: 8px;"><div class="monaco-icon-label file-icon html-lang-file-icon html-ext-file-icon ext-file-icon"><div class="monaco-icon-label-container"><span class="monaco-icon-name-container"><a class="label-name">index.html</a></span></div></div></div>
+                                    </div>
+                            <div class="monaco-list-row" role="treeitem" style="top: 22px; height: 22px; line-height: 22px;">
+                              <div class="monaco-tl-row" style="padding-left: 8px;"><div class="monaco-icon-label file-icon css-lang-file-icon css-ext-file-icon ext-file-icon"><div class="monaco-icon-label-container"><span class="monaco-icon-name-container"><a class="label-name">style.css</a></span></div></div></div>
+                                  </div>
+                            <div class="monaco-list-row folder-row" role="treeitem" style="top: 44px; height: 22px; line-height: 22px;">
+                              <div class="monaco-tl-row" style="padding-left: 8px;"><div class="monaco-tl-twistie codicon codicon-chevron-down"></div><div class="monaco-icon-label folder-icon"><div class="monaco-icon-label-container"><span class="monaco-icon-name-container"><a class="label-name">js</a></span></div></div></div>
+                                </div>
+                            <div class="monaco-list-row nested-row" role="treeitem" style="top: 66px; height: 22px; line-height: 22px;">
+                              <div class="monaco-tl-row" style="padding-left: 16px;"><div class="monaco-icon-label file-icon javascript-lang-file-icon js-ext-file-icon ext-file-icon"><div class="monaco-icon-label-container"><span class="monaco-icon-name-container"><a class="label-name">output-renderer.js</a></span></div></div></div>
+                              </div>
+                            <div class="monaco-list-row nested-row" role="treeitem" style="top: 88px; height: 22px; line-height: 22px;">
+                              <div class="monaco-tl-row" style="padding-left: 16px;"><div class="monaco-icon-label file-icon javascript-lang-file-icon js-ext-file-icon ext-file-icon"><div class="monaco-icon-label-container"><span class="monaco-icon-name-container"><a class="label-name">resource-policy.js</a></span></div></div></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="split-view-view visible" style="top: calc(100% - 56px); height: 28px;"><div class="pane vertical"><div class="pane-header" role="button"><div class="twisty-container codicon codicon-chevron-right"></div><h3 class="title">Outline</h3></div></div></div>
+                    <div class="split-view-view visible" style="top: calc(100% - 28px); height: 28px;"><div class="pane vertical"><div class="pane-header timeline-view" role="button"><div class="twisty-container codicon codicon-chevron-right"></div><h3 class="title">Timeline</h3></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <main id="workbench.parts.editor" class="part editor editor-tabs-multiple floating-editor-outer-right floating-editor-outer-top floating-editor-outer-bottom" role="main" style="height: calc(100% - 4px);">
+        <div class="content">
+          <div class="grid-view-container">
+            <div class="monaco-grid-view">
+              <div class="monaco-grid-branch-node">
+                <div class="monaco-split-view2 horizontal separator-border static-editor-split">
+                  <div class="sash-container"><div class="monaco-sash vertical"></div></div>
+                   <div class="split-view-container" style="overflow: hidden; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);">
+                    <div class="split-view-view visible" style="height: 100%;">
+                      <section class="editor-group-container active" aria-label="HTML editor" style="height: 100%;">
+                        <div class="title tab-actions-reserve-space tabs show-file-icons connected-tabs-labels" style="--editor-group-tab-height: 35px; background-color: var(--modern-ui-editor-title-background, #181818);">
+                          <div class="tabs-and-actions-container part-grid-top-strip tabs-border-bottom" style="--tabs-border-bottom-color: #2b2b2b;">
+                            <div class="monaco-scrollable-element" role="presentation">
+                              <div class="tabs-container" role="tablist" style="overflow: hidden; --last-tab-add-tab-width: 0px;">
+                                <div class="tab tab-actions-right sizing-fit active selected tab-border-top last-tab connected-tab-last connected-tab-top-row has-icon tab-border-bottom connected-tab-left-edge" role="tab" aria-label="index.html" style="left: auto; border-right: 1px solid rgb(43, 43, 43); --tab-border-top-color: #0078d4; --tab-border-bottom-color: var(--modern-ui-connected-tab-surface, #1f1f1f);">
+                                  <div class="tab-fill" aria-hidden="true"></div>
+                                  <div class="tab-connected-edge" aria-hidden="true"></div>
+                                  <div class="tab-divider" aria-hidden="true"></div>
+                                  <div class="tab-border-top-container"></div>
+                                  <div class="monaco-icon-label file-icon html-lang-file-icon html-ext-file-icon ext-file-icon tab-label"><div class="monaco-icon-label-container"><span class="monaco-icon-name-container"><a class="label-name">index.html</a></span></div></div>
+                                  <div class="tab-actions"><div class="monaco-action-bar"><ul class="actions-container" role="toolbar" aria-label="Tab actions"><li class="action-item" role="presentation"><a class="action-label codicon codicon-close" aria-label="Close"></a></li></ul></div></div>
+                                  <div class="tab-fade-hider"></div>
+                                  <div class="tab-border-bottom-container"></div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="editor-toolbars"><div class="editor-actions"><div class="monaco-toolbar"><div class="monaco-action-bar"><ul class="actions-container"><li class="action-item"><a class="action-label codicon codicon-split-horizontal"></a></li><li class="action-item"><a class="action-label codicon codicon-ellipsis"></a></li></ul></div></div></div></div>
+                          </div>
+                          <div class="breadcrumbs-below-tabs hidden"></div>
+                        </div>
+                        <div class="editor-container">
+                          <div class="editor-instance">
+                            <div class="monaco-editor no-user-select showUnused showDeprecated vs-dark static-code-editor">
+                              <div class="overflow-guard">
+                                <div class="monaco-scrollable-element editor-scrollable vs-dark">
+                                  <ol id="html" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="HTML source" aria-placeholder="Write some HTML..." autofocus></ol>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+
+                    <div class="split-view-view visible" style="height: 100%;">
+                      <section class="editor-group-container active preview-editor-group" aria-label="HTML preview" style="height: 100%;">
+                        <div class="title tab-actions-reserve-space tabs show-file-icons connected-tabs-labels" style="--editor-group-tab-height: 35px; background-color: var(--modern-ui-editor-title-background, #181818);">
+                          <div class="tabs-and-actions-container part-grid-top-strip tabs-border-bottom" style="--tabs-border-bottom-color: #2b2b2b;">
+                            <div class="monaco-scrollable-element" role="presentation">
+                              <div class="tabs-container" role="tablist" style="overflow: hidden; --last-tab-add-tab-width: 0px;">
+                                <div class="tab tab-actions-right sizing-fit active selected tab-border-top last-tab connected-tab-last connected-tab-top-row has-icon tab-border-bottom connected-tab-left-edge" role="tab" aria-label="Preview" style="left: auto; border-right: 1px solid rgb(43, 43, 43); --tab-border-top-color: #0078d4; --tab-border-bottom-color: var(--modern-ui-connected-tab-surface, #1f1f1f);">
+                                  <div class="tab-fill" aria-hidden="true"></div>
+                                  <div class="tab-connected-edge" aria-hidden="true"></div>
+                                  <div class="tab-divider" aria-hidden="true"></div>
+                                  <div class="tab-border-top-container"></div>
+                                  <div class="monaco-icon-label file-icon preview-file-icon tab-label"><div class="monaco-icon-label-container"><span class="monaco-icon-name-container"><a class="label-name">Preview</a></span></div></div>
+                                  <div class="tab-actions"><div class="monaco-action-bar"><ul class="actions-container" role="toolbar" aria-label="Tab actions"><li class="action-item" role="presentation"><a class="action-label codicon codicon-close" aria-label="Close"></a></li></ul></div></div>
+                                  <div class="tab-fade-hider"></div>
+                                  <div class="tab-border-bottom-container"></div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="editor-toolbars"><div class="editor-actions"><div class="monaco-toolbar"><div class="monaco-action-bar"><ul class="actions-container"><li class="action-item character-count"><output id="length" for="html">0 chars</output></li><li class="action-item"><a class="action-label codicon codicon-ellipsis"></a></li></ul></div></div></div></div>
+                          </div>
+                        </div>
+                        <div class="editor-container preview-editor-container">
+                          <div class="editor-instance preview-instance"><div id="destination" aria-live="polite"></div></div>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer id="workbench.parts.statusbar" class="part statusbar status-border-top" role="status" style="height: 28px; background-color: rgb(24, 24, 24); box-shadow: rgb(24, 24, 24) 0 1px 0; color: rgb(204, 204, 204); --status-border-top-color: #2b2b2b;">
+      <div class="left-items items-container">
+        <div class="statusbar-item left has-command first-visible-item"><a class="statusbar-item-label"><span class="codicon codicon-remote"></span></a></div>
+        <div class="statusbar-item left has-command"><a class="statusbar-item-label"><span class="codicon codicon-git-branch"></span><span>main</span></a></div>
+        <div class="statusbar-item left has-command last-visible-item"><a class="statusbar-item-label"><span class="codicon codicon-error"></span><span>0</span>&nbsp;<span class="codicon codicon-warning"></span><span>0</span></a></div>
+      </div>
+      <div class="right-items items-container">
+        <div class="statusbar-item right has-command last-visible-item"><a class="statusbar-item-label"><span class="codicon codicon-bell"></span></a></div>
+        <div class="statusbar-item right has-command"><a class="statusbar-item-label"><span class="codicon codicon-broadcast"></span> Live Preview</a></div>
+        <div class="statusbar-item right has-command"><a class="statusbar-item-label"><span class="codicon codicon-braces"></span> HTML</a></div>
+        <div class="statusbar-item right has-command"><a class="statusbar-item-label">LF</a></div>
+        <div class="statusbar-item right has-command"><a class="statusbar-item-label">UTF-8</a></div>
+        <div class="statusbar-item right has-command"><a class="statusbar-item-label">Spaces: 2</a></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // You may ignore this bit, I just had some fun creating a "no-JS" code editor :)
+    const destination = document.getElementById("destination");
+    const editor = document.getElementById("html");
+    Object.defineProperty(editor, "value", {
+      get() {
+        return [...this.querySelectorAll(":scope > li")].map(li => li.textContent).join("\n");
+      },
+      set(value) {
+        this.replaceChildren(
+          ...String(value).split(/\r\n|\r|\n/).map(line => {
+            return Object.assign(document.createElement("li"), { textContent: line });
+          })
+        );
+      }
+    });
+    editor.addEventListener("paste", event => {
+      const text = event.clipboardData.getData("text/plain").replace(/\r\n|\r/g, "\n");
+      event.preventDefault();
+      text.split("\n").forEach((line, index) => {
+        if (index) document.execCommand("insertParagraph");  // damn Firefox
+        if (line) document.execCommand("insertText", false, line);
+      });
+    });
+    editor.addEventListener("keydown", event => {
+      if (event.key === "Enter" && event.shiftKey) {
+        event.preventDefault();
+        document.execCommand("insertParagraph");
+      }
+    });
+
+    editor.value = decodeURIComponent(location.hash.slice(1));
+    const length = document.getElementById("length");
+    const updateLength = () => length.textContent = `${editor.value.length} chars`;
+    editor.addEventListener("input", updateLength);
+    updateLength();
+  </script>
+  <script type="module">
+    import { createOutputRenderer } from "/js/output-renderer.js";
+
+    const { renderMimeBundle } = createOutputRenderer({
+      getRenderSageDisplay() {
+        throw new Error("HTML only");
+      },
+    });
+
+    async function render() {
+      destination.replaceChildren();
+      location.hash = encodeURIComponent(editor.value);
+      if (!editor.value) return;
+      await renderMimeBundle(destination, { "text/html": editor.value });
+    }
+    editor.addEventListener("input", render);
+    render();
+  </script>
+</body>
+
+</html>

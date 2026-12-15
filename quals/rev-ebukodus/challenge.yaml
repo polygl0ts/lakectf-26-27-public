@@ -1,0 +1,23 @@
+name: "ebukodus"
+author: "cyan"
+category: rev
+description: |-
+  Mandatory background listening: https://www.youtube.com/watch?v=TIAqyVSp-xA
+points:
+  min: 100
+  max: 500
+flags:
+  - "flag{not_really_a_complex_challenge_right?}"
+files:
+  - chall
+  - vm_data
+service:
+  build: .
+  port: 5001
+  environment:
+    JAIL_CONNS: "16"
+    JAIL_CONNS_PER_IP: "2"
+    JAIL_TIME: "120"
+    JAIL_MEM: "64M"
+    JAIL_CPU: "500"
+    JAIL_PIDS: "10"

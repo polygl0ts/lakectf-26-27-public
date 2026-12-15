@@ -1,0 +1,24 @@
+name: "kannexed"
+author: k4lizen
+category: pwn
+description: |
+  On his treacherous path, Wukong has entered the realm of magical beings - Lichtenstein .
+
+  Help him get out ASAP
+points:
+  min: 100
+  max: 500
+flags:
+  - "EPFL{i-w4nt-to-reexec-my-life}"
+files:
+  - kannexed.tar.gz
+service:
+  build: .
+  port: 5008
+  environment:
+    JAIL_CONNS: "12"
+    JAIL_CONNS_PER_IP: "1"
+    JAIL_TIME: "3000"
+    JAIL_MEM: "768M"
+    JAIL_CPU: "1000"
+    JAIL_PIDS: "10"

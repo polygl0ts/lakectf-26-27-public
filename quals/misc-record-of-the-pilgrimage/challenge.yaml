@@ -1,0 +1,26 @@
+name: "Record of the Pilgrimage"
+author: "KimiNoPanda"
+category: misc
+description: |
+
+  Some say a record may look correct and still be rejected. Others say a journey can be rewritten after it ends.
+
+  Play the game at: https://kiminopanda.itch.io/record-of-the-pilgrimage
+
+points:
+  min: 100
+  max: 500
+
+flags:
+  - "EPFL{R3writ1ng_Th3_s4v3_0f_d3st1ny}"
+
+service:
+  build: .
+  port: 5009
+  environment:
+    JAIL_CONNS: "16"
+    JAIL_CONNS_PER_IP: "2"
+    JAIL_TIME: "120"
+    JAIL_MEM: "64M"
+    JAIL_CPU: "500"
+    JAIL_PIDS: "10"

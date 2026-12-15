@@ -1,0 +1,63 @@
+<style>
+  @view-transition {
+    navigation: auto;
+  }
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<header>
+  <h1>七十二變</h1>
+  <p>Seventy-two transformations</p>
+</header>
+<form>
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" required autofocus>
+  <label for="csp">CSP</label>
+  <select id="csp" name="csp">
+    <option value="none">script-src 'none'</option>
+    <option value="self">script-src 'self'</option>
+    <option value="unsafe" <%=isAdmin ? "" : "disabled" %>>script-src 'unsafe-inline'</option>
+  </select>
+  <label for="date">Publish at</label>
+  <input type="date" id="date" name="date" required>
+  <label for="html">HTML</label>
+  <textarea id="html" name="html" required></textarea>
+  <button type="submit">Submit</button>
+</form>
+<script>
+  var HTML_UNSAFE_RE = /script|iframe|action|href|attributeName|on[a-z]+/i;
+
+  var form = document.querySelector("form");
+
+  function checkHtml() {
+    if (HTML_UNSAFE_RE.test(form.html.value)) {
+      form.html.setCustomValidity("HTML contains blocked content");
+    } else {
+      form.html.setCustomValidity("");
+    }
+    return form.html.reportValidity();
+  }
+
+  form.html.addEventListener("input", checkHtml);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!checkHtml()) return;
+
+    var res = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    });
+    var data = await res.json();
+    if (!res.ok) {
+      alert(data.error);
+      return;
+    }
+    location.href = data.url;
+  });
+
+  var html = new URLSearchParams(location.search).get("html");
+  if (html) {
+    form.html.value = html;
+  }
+</script>

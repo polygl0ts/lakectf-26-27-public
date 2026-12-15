@@ -1,0 +1,38 @@
+name: archive
+author: j0r1an
+category: misc
+description: |-
+  I made a website archiver using `wget`. It's almost as good as
+  [archive.org](https://archive.org/). Can hold that *W* to *get* the flag?
+points:
+  min: 100
+  max: 500
+flags:
+  - dynamic: "EPFL{w31Rd_Pr0Mpt_B3C0M3S_P4Th_T0_Wg3Trc_Th4T_Fl4G}"
+files:
+  - misc-archive_handout.zip
+instancer:
+  instancer: i03
+  timeoutMilliseconds: 1800000
+  extendable: true
+  expose:
+    - kind: https
+      hostPrefix: archive
+      containerName: app
+      containerPort: 5000
+      title: "Web"
+  config:
+    services:
+      app:
+        build: .
+        environment:
+          FLAG: "${RCTF_FLAG}"
+        networks: [internet]
+        read_only: false
+        security_opt: []
+        mem_limit: 256m
+        cpus: 0.5
+        pids_limit: 128
+    networks:
+      internet:
+        internal: false

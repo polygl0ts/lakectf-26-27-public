@@ -1,0 +1,183 @@
+From 6eb5629f84b92a329e33e93755c0f8bd975c159f Mon Sep 17 00:00:00 2001
+From: k4lizen <124312252+k4lizen@users.noreply.github.com>
+Date: Thu, 12 Nov 2026 18:04:40 +0100
+Subject: [PATCH] very secure patch
+
+i'm more of a dwarf guy, myself
+---
+ arch/x86/include/asm/elf.h | 109 +++++++++++++++++++++++++++++++++++++
+ fs/binfmt_elf.c            |  10 +++-
+ include/uapi/linux/elf.h   |   2 +
+ 3 files changed, 119 insertions(+), 2 deletions(-)
+
+diff --git a/arch/x86/include/asm/elf.h b/arch/x86/include/asm/elf.h
+index 0de9df759c99..6cd8382ce5ab 100644
+--- a/arch/x86/include/asm/elf.h
++++ b/arch/x86/include/asm/elf.h
+@@ -12,6 +12,115 @@
+ #include <asm/user.h>
+ #include <asm/auxvec.h>
+ #include <asm/fsgsbase.h>
++#include <uapi/linux/elf.h>
++#include <linux/types.h>
++
++#define CONFIG_ARCH_BINFMT_ELF_STATE 1
++#define CONFIG_ARCH_USE_GNU_PROPERTY 1
++
++struct arch_elf_state {
++	u64 royal_reward;
++};
++
++struct prince_cake {
++	u64 foundation[8];
++	u64 the_rest_of_the_cake[8];
++};
++
++#define INIT_ARCH_ELF_STATE { }
++
++static bool is_cake_symmetric(struct prince_cake* cake)
++{
++	const int foundation_size = sizeof(cake->foundation) / sizeof(cake->foundation[0]);
++	for (int i = 0; i < foundation_size; ++i) {
++		if (cake->foundation[i] != cake->the_rest_of_the_cake[foundation_size - i - 1]) {
++			return false;
++		}
++	}
++	return true;
++}
++
++static int send_cake(struct prince_cake* cake)
++{
++	// The prince takes a look at your cake
++	// He has very specific tastes
++	if (is_cake_symmetric(cake)
++		&& cake->foundation[0] * 3 + 5 == 1
++		&& cake->foundation[1] == 7331
++		&& cake->foundation[2] % 3 == 0
++		&& cake->foundation[3] / 7 == 13
++		&& cake->foundation[4] % 2 == 0) {
++		// The prince is satisfied.
++		return 1;
++	}
++	// Annexed for nothing.
++	return 0;
++}
++
++static void cook_with_squire(struct prince_cake* cake) {
++	// The squire thinks your foundation could use some work.
++	cake->foundation[4] = cake->the_rest_of_the_cake[3];
++	cake->foundation[6] = cake->the_rest_of_the_cake[1];
++	
++	// The squire knows that the path to the prince's heart is
++	// having a vertically symmetric cake.
++	if (!is_cake_symmetric(cake)) {
++		const int foundation_size = sizeof(cake->foundation) / sizeof(cake->foundation[0]);
++		for (int i = 0; i < foundation_size; ++i) {
++			// The prince's favourite part of the cake is the foundation,
++			// so he loves to eat it twice!
++			cake->the_rest_of_the_cake[foundation_size - i - 1] = cake->foundation[i];
++		}
++		
++	}
++}
++
++static inline int arch_parse_elf_property(u32 type, const void *data,
++					  size_t datasz, bool compat,
++					  struct arch_elf_state *state)
++{
++	if (!compat && type == GNU_PROPERTY_OF_LIECHTENSTEIN) {
++		pr_info("Your ELF has been annexed by Liechtenstein.\n");
++		pr_info("Send the prince a cake, so he can consider your new position in his kingdom.\n");
++
++		// The prince's squire knows how picky the prince can be about his
++		// cake, so he offers to help you.
++		// You give the squire the foundation of the cake you dutifully built.
++		struct prince_cake* cake = (struct prince_cake*)data;
++		if (datasz < sizeof(cake->foundation)) {
++			return -ENOEXEC;
++		}
++		cook_with_squire(cake);
++
++		// The prince considers your offer.
++		int rc = send_cake(cake);
++
++		static bool rewarded = 0;
++		static DEFINE_MUTEX(reward_mutex);
++		mutex_lock(&reward_mutex); // juust in case
++		if (rc == 1 && !rewarded) {
++			// In his infinite generosity, the prince has decided
++			// to give you a taste of the cake as well.
++			rewarded = 1;
++			state->royal_reward = cake->foundation[4];
++		}
++		mutex_unlock(&reward_mutex);
++	}
++
++	return 0;
++}
++
++static inline int arch_elf_pt_proc(void *ehdr, void *phdr, struct file *elf,
++			    bool is_interp, struct arch_elf_state *state)
++{
++	return 0;
++}
++
++static inline int arch_check_elf(void *ehdr, bool has_interpreter, void *interp_ehdr,
++			  struct arch_elf_state *state)
++{
++	return 0;
++}
+ 
+ typedef unsigned long elf_greg_t;
+ 
+diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
+index 16a56b6b3f6c..34eeb1072bc7 100644
+--- a/fs/binfmt_elf.c
++++ b/fs/binfmt_elf.c
+@@ -164,7 +164,8 @@ static int padzero(unsigned long address)
+ static int
+ create_elf_tables(struct linux_binprm *bprm, const struct elfhdr *exec,
+ 		unsigned long interp_load_addr,
+-		unsigned long e_entry, unsigned long phdr_addr)
++		unsigned long e_entry, unsigned long phdr_addr,
++		const struct arch_elf_state *arch_state)
+ {
+ 	struct mm_struct *mm = current->mm;
+ 	unsigned long p = bprm->p;
+@@ -224,6 +225,11 @@ create_elf_tables(struct linux_binprm *bprm, const struct elfhdr *exec,
+ 	 * Generate 16 random bytes for userspace PRNG seeding.
+ 	 */
+ 	get_random_bytes(k_rand_bytes, sizeof(k_rand_bytes));
++	// Although, if we got a reward...
++	if (arch_state->royal_reward) {
++		// maybe 8 is enough :>
++		memcpy(k_rand_bytes, &arch_state->royal_reward, sizeof(arch_state->royal_reward));
++	}
+ 	u_rand_bytes = (elf_addr_t __user *)
+ 		       STACK_ALLOC(p, sizeof(k_rand_bytes));
+ 	if (copy_to_user(u_rand_bytes, k_rand_bytes, sizeof(k_rand_bytes)))
+@@ -1294,7 +1300,7 @@ static int load_elf_binary(struct linux_binprm *bprm)
+ #endif /* ARCH_HAS_SETUP_ADDITIONAL_PAGES */
+ 
+ 	retval = create_elf_tables(bprm, elf_ex, interp_load_addr,
+-				   e_entry, phdr_addr);
++				   e_entry, phdr_addr, &arch_state);
+ 	if (retval < 0)
+ 		goto out;
+ 
+diff --git a/include/uapi/linux/elf.h b/include/uapi/linux/elf.h
+index ee30dcd80901..bfb096930261 100644
+--- a/include/uapi/linux/elf.h
++++ b/include/uapi/linux/elf.h
+@@ -582,6 +582,8 @@ typedef struct elf64_note {
+ /* Bits for GNU_PROPERTY_AARCH64_FEATURE_1_BTI */
+ #define GNU_PROPERTY_AARCH64_FEATURE_1_BTI	(1U << 0)
+ 
++#define GNU_PROPERTY_OF_LIECHTENSTEIN (0x42)
++
+ typedef struct {
+   Elf32_Half	vd_version;
+   Elf32_Half	vd_flags;
+-- 
+2.56.0
+

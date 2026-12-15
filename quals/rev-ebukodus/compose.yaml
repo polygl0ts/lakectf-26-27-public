@@ -1,0 +1,25 @@
+services:
+  the-9001-cube:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "7001:5000"
+    environment:
+      JAIL_CONNS: "16"
+      JAIL_CONNS_PER_IP: "2"
+      JAIL_TIME: "120"
+      JAIL_MEM: "64M"
+      JAIL_CPU: "500"
+      JAIL_PIDS: "10"
+    cap_drop:
+      - all
+    cap_add:
+      - chown
+      - setuid
+      - setgid
+      - sys_admin
+      - mknod
+    security_opt:
+      - apparmor=unconfined
+      - seccomp=unconfined
+      - systempaths=unconfined

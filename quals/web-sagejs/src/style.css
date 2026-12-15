@@ -1,0 +1,456 @@
+:root {
+  color-scheme: dark;
+}
+
+@font-face {
+  font-family: "seti";
+  font-style: normal;
+  font-weight: normal;
+  src: url("./assets/fonts/seti.woff") format("woff");
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.static-workbench {
+  position: relative !important;
+  display: grid !important;
+  grid-template-rows: 35px minmax(0, 1fr) 28px;
+  width: 100%;
+  height: 100dvh;
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.static-workbench .codicon-menubar-more::before {
+  content: var(--vscode-icon-menubar-more-content);
+  font-family: var(--vscode-icon-menubar-more-font-family);
+}
+
+.static-workbench > .part,
+.static-workbench-main > .part {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.static-workbench > .titlebar {
+  grid-row: 1;
+}
+
+.static-workbench-main {
+  display: grid;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.static-workbench.floating-panels .static-workbench-main > .part.editor {
+  margin: var(--modern-ui-floating-card-inner-margin) var(--modern-ui-floating-card-outer-margin) var(--modern-ui-floating-card-margin) var(--modern-ui-floating-card-margin);
+}
+
+.static-workbench .activitybar {
+  grid-column: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.static-workbench .sidebar {
+  display: flex;
+  grid-column: 2;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid #2b2b2b;
+}
+
+.static-workbench .sidebar > .content,
+.static-workbench .explorer-viewlet,
+.static-workbench .monaco-pane-view,
+.static-workbench .sidebar .monaco-split-view2,
+.static-workbench .sidebar .split-view-container {
+  position: relative !important;
+  flex: 1;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0;
+}
+
+.static-workbench .monaco-list.mouse-support:not(.drop-target):not(.dragging) .monaco-list-row:hover:not(.selected):not(.focused) {
+  background-color: var(--vscode-list-hoverBackground);
+  color: var(--vscode-list-hoverForeground, var(--vscode-sideBar-foreground));
+}
+
+.static-workbench .monaco-list:not(.element-focused) .monaco-list-row.selected {
+  background-color: var(--vscode-list-inactiveSelectionBackground);
+  color: var(--vscode-list-inactiveSelectionForeground, var(--vscode-sideBar-foreground));
+}
+
+.static-workbench .show-file-icons .file-icon::before,
+.static-workbench .show-file-icons .folder-icon::before,
+.static-workbench .show-file-icons .rootfolder-icon::before {
+  font-family: "seti";
+  font-size: 150%;
+}
+
+.static-workbench .show-file-icons .html-lang-file-icon.file-icon::before {
+  content: "\e048";
+  color: #e37933;
+  background-image: unset;
+}
+
+.static-workbench .show-file-icons .css-lang-file-icon.file-icon::before {
+  content: "\e01d";
+  color: #519aba;
+  background-image: unset;
+}
+
+.static-workbench .show-file-icons .javascript-lang-file-icon.file-icon::before {
+  content: "\e051";
+  color: #cbcb41;
+  background-image: unset;
+}
+
+
+.static-workbench .editor {
+  container-name: editor-part;
+  container-type: inline-size;
+  grid-column: 3;
+  min-width: 0;
+  min-height: 0;
+}
+
+.static-workbench .editor > .content,
+.static-workbench .grid-view-container,
+.static-workbench .editor .monaco-grid-view,
+.static-workbench .editor .monaco-grid-branch-node,
+.static-workbench .static-editor-split {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+}
+
+.static-workbench .static-editor-split > .split-view-container {
+  position: relative !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.static-workbench .static-editor-split > .split-view-container > .split-view-view {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.static-workbench .static-editor-split > .split-view-container > .split-view-view + .split-view-view {
+  border-left: 1px solid var(--vscode-editorGroup-border);
+}
+
+.static-workbench .static-editor-split > .sash-container {
+  display: none;
+}
+
+.static-workbench .editor-group-container {
+  position: relative !important;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--vscode-editor-background);
+}
+
+.static-workbench .editor-group-container > .editor-container {
+  position: relative !important;
+  flex: 1;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0;
+  min-height: 0;
+}
+
+.static-workbench .editor-instance,
+.static-workbench .static-code-editor,
+.static-workbench .static-code-editor .overflow-guard {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+}
+
+.static-workbench .static-code-editor .overflow-guard {
+  display: block;
+  overflow: clip;
+  background: var(--vscode-editor-background);
+}
+
+.static-workbench .editor-scrollable {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: clip !important;
+}
+
+#html {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 0 30px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  color: var(--vscode-editor-foreground);
+  caret-color: var(--vscode-editorCursor-foreground);
+  counter-reset: line;
+  font: 13px/22px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-variant-ligatures: none;
+  list-style: none;
+  resize: none;
+  tab-size: 2;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+#html > li {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 22px;
+  margin: 0;
+  padding: 0 18px 0 54px;
+  outline: 0;
+  color: var(--vscode-editor-foreground);
+  counter-increment: line;
+  cursor: text;
+  font: inherit;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+#html > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 43px;
+  content: counter(line);
+  color: var(--vscode-editorLineNumber-foreground);
+  font: inherit;
+  line-height: 22px;
+  text-align: right;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#html > li:only-child:empty::after {
+  content: "Write some HTML...";
+  color: var(--vscode-input-placeholderForeground);
+  opacity: 1;
+  pointer-events: none;
+}
+
+#html > li * {
+  all: unset !important;
+}
+
+#html::selection,
+#html *::selection {
+  background: #334e75;
+}
+
+#html::-webkit-scrollbar {
+  width: 14px;
+  height: 12px;
+  background: transparent;
+}
+
+#html::-webkit-scrollbar-track,
+#html::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+#html::-webkit-scrollbar-thumb {
+  border-radius: var(--vscode-cornerRadius-small);
+  background: var(--vscode-scrollbarSlider-background);
+}
+
+#html::-webkit-scrollbar-thumb:hover {
+  background: var(--vscode-scrollbarSlider-hoverBackground);
+}
+
+#html::-webkit-scrollbar-thumb:active {
+  background: var(--vscode-scrollbarSlider-activeBackground);
+}
+
+#html::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.static-workbench .show-file-icons .preview-file-icon.file-icon::before {
+  content: "\eb28";
+  color: #75beff;
+  font-family: "codicon";
+  font-size: 16px;
+}
+
+.static-workbench .character-count {
+  padding: 0 5px;
+  color: #8c8c8c;
+  cursor: text;
+  font-size: 11px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.static-workbench .character-count #length {
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.static-workbench .preview-instance {
+  background: #ffffff;
+}
+
+#destination {
+  all: revert;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  overflow: auto;
+  background: #ffffff;
+  color: #000000;
+  color-scheme: light;
+  font: initial;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+#destination .html-output,
+#destination .html-output * {
+  all: revert;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.static-workbench > .statusbar {
+  display: flex;
+  grid-row: 3;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.static-workbench .statusbar .items-container {
+  position: relative !important;
+  display: flex;
+  width: auto !important;
+  height: 100%;
+  align-items: center;
+}
+
+.static-workbench .statusbar .statusbar-item {
+  position: relative !important;
+  display: flex;
+  width: auto !important;
+  height: 100%;
+  align-items: center;
+}
+
+.static-workbench .statusbar .statusbar-item-label {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 3px;
+  padding: 0 7px;
+  color: var(--vscode-statusBar-foreground);
+  font-size: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@container editor-part (max-width: 720px) {
+  .static-workbench .static-editor-split > .split-view-container {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .static-workbench .static-editor-split > .split-view-container > .split-view-view + .split-view-view {
+    border-top: 1px solid var(--vscode-editorGroup-border);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .static-workbench .titlebar-right .action-item:nth-last-child(-n + 2),
+  .static-workbench .statusbar .right-items .statusbar-item:nth-child(4),
+  .static-workbench .statusbar .right-items .statusbar-item:nth-child(5),
+  .static-workbench .statusbar .right-items .statusbar-item:nth-child(6) {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .static-workbench-main {
+    grid-template-columns: 48px minmax(0, 1fr) !important;
+  }
+
+  .static-workbench .sidebar {
+    display: none;
+  }
+
+  .static-workbench .editor {
+    grid-column: 2;
+  }
+
+  .static-workbench .titlebar-right {
+    display: none;
+  }
+
+  .static-workbench .statusbar .right-items .statusbar-item:not(:first-child) {
+    display: none;
+  }
+}

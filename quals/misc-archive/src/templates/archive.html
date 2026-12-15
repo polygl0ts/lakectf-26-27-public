@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block head %}<title>Add to Archive</title>{% endblock %}
+
+{% block content %}
+<section class="wayback-hero workspace">
+    <p class="hero-kicker">Save a web page to your archive.</p>
+    <div class="wayback-console archive-console">
+        <img class="wayback-wordmark" src="{{ url_for('static', filename='wayback-machine.svg') }}" alt="Wayback to the West">
+        <form action="/archive" method="post" class="archive-form">
+            <label class="visually-hidden" for="archive-url">URL to archive</label>
+            <div class="input-wrap">
+                <img src="{{ url_for('static', filename='ia-search.svg') }}" alt="">
+                <input id="archive-url" type="url" name="url" placeholder="Enter a URL" autocomplete="url" required autofocus>
+            </div>
+            <button class="save-button" type="submit">
+                <span class="button-label" data-loading="Saving…">SAVE PAGE</span>
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="session-area">
+    <div class="folder">
+        <div class="folder-tab session-tab" aria-label="Session ID {{ session.directory.rsplit('/', 1)[-1] }}">
+            <span>SESSION</span>
+            <strong>{{ session.directory.rsplit('/', 1)[-1] }}</strong>
+            <a class="session-close" href="/close" aria-label="Close archive" title="Close archive">
+                <img src="{{ url_for('static', filename='ia-close.svg') }}" alt="">
+            </a>
+        </div>
+        <div class="folder-card entry-card">
+            <div class="session-library-mark" aria-hidden="true">
+                <img src="{{ url_for('static', filename='ia-library.svg') }}" alt="">
+            </div>
+            <div class="session-copy">
+                <h1>Your Web Archive</h1>
+                <p>Pages you save are stored in this active archive session.</p>
+                <div class="session-stats">
+                    <div class="storage">
+                        <span>STORAGE USED</span>
+                        <strong>{{ size }}</strong>
+                    </div>
+                    <a class="close-session-button" href="/close">
+                        <img src="{{ url_for('static', filename='ia-close.svg') }}" alt="">
+                        Close session
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,4 @@
+{
+    "rctf_challenge_id": "web-sagejs",
+    "scoring_type": {"Placement": {"kind": "Minimize", "max_points": 500, "decay": 0.5}}
+}

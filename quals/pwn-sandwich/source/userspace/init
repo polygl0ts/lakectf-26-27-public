@@ -1,0 +1,16 @@
+#!/bin/sh
+export PATH=/bin
+mount -t proc     proc  /proc
+mount -t sysfs    sysfs /sys
+mount -t devtmpfs dev   /dev
+mkdir -p /tmp; chmod 1777 /tmp
+
+insmod /npu.ko
+chown 0:0 /flag 2>/dev/null; chmod 400 /flag 2>/dev/null
+
+echo 0 > /proc/sys/user/max_user_namespaces 2>/dev/null
+
+stty rows 25 cols 80 2>/dev/null
+
+/launch /bin/sh
+poweroff -f

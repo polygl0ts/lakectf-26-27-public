@@ -1,0 +1,5 @@
+#!/bin/sh
+# interogation.py seeds itself and builds the suspect list per connection, so
+# there is nothing to pre-generate: the jail runs this once per connection.
+cd /tmp || exit 1
+exec /usr/local/bin/python3 -u /app/interogation.py

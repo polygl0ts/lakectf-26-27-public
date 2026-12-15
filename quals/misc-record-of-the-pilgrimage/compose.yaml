@@ -1,0 +1,7 @@
+services:
+  record_of_the_pilgrimage:
+    build: .
+    restart: unless-stopped
+    ports:
+      - 5009:5000
+    privileged: true

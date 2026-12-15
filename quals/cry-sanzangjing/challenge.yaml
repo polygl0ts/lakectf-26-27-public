@@ -1,0 +1,16 @@
+name: "三藏經"
+author: meow
+category: crypto
+description: |-
+  You have reached Vulture Peak! The sanzangjing are gathered before you,
+  yet it's all chinese to you.
+
+  Enlighten yourself. NOW!
+flags:
+  - "EPFL{7h47_w4sn7_supp0s3d_70_h4pp3n...4_highly_7r4in3d_m0nk3y_h4s_b33n_disp47ch3d_70_d34l_wi7h_7his_si7u47i0n}"
+files:
+  - chall.py
+  - scriptures.scroll
+points:
+  min: 100
+  max: 500

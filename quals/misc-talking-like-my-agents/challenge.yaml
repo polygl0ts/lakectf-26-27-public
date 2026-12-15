@@ -1,0 +1,43 @@
+name: "Talking like my Agents"
+author: "Hackin7"
+category: misc
+description: |-
+  In Mount Huaguo, the legendary Monkey King is once again imprisoned in his own core!
+  Hearsay he found a flag and the heavens want him trapped, where he cannot ever talk to others ever again.
+  They hid his peripherals, registers, and memory space from everyone!
+  As a fellow monkey, you want to learn from his monkey ways, and you can run monkey code while he also runs monkey code!
+  You gotta find a way to monkey to him!
+
+  Hmm maybe learning from the hot new open"ai" agents would help?
+points:
+  min: 100
+  max: 500
+flags:
+  - dynamic: "EPFL{M0NK3Y_S33_M0NK3Y_C4CH3}"
+files:
+  - handout/compose.zip
+  - handout/template.zip
+instancer:
+  instancer: i04 # PLACEHOLDER
+  timeoutMilliseconds: 1800000
+  extendable: true
+  expose:
+    - kind: https
+      hostPrefix: monkey
+      containerName: app
+      containerPort: 8080
+      title: "Web"
+  config:
+    services:
+      app:
+        build: .
+        environment:
+          FLAG: "${RCTF_FLAG}"
+        networks: [internal]
+        read_only: true
+        mem_limit: 128m
+        cpus: 0.5
+        pids_limit: 32
+    networks:
+      internal:
+        internal: true

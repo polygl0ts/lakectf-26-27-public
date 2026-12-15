@@ -1,0 +1,11 @@
+#!/bin/sh
+export PATH=/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs dev /dev
+mkdir -p /tmp; chmod 1777 /tmp
+insmod /npu.ko
+echo "=== running cross-cache probe (uid 0, no seccomp: author diagnostic) ==="
+/app
+echo "=== probe returned ==="
+poweroff -f

@@ -1,0 +1,1 @@
+flag = b"EPFL{7h47_w4sn7_supp0s3d_70_h4pp3n...4_highly_7r4in3d_m0nk3y_h4s_b33n_disp47ch3d_70_d34l_wi7h_7his_si7u47i0n}"

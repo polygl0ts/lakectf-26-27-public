@@ -1,0 +1,18 @@
+<style>
+  @view-transition {
+    navigation: auto;
+  }
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<a class="back" href="/">Back</a>
+<div class="mark" aria-hidden="true"></div>
+<article>
+  <h1>
+    <%= title %>
+  </h1>
+  <time datetime="<%= date %>">
+    <%= date %>
+  </time>
+  <%- html %>
+</article>

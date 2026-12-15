@@ -1,0 +1,12 @@
+name: "pls call me"
+author: MartinWho
+category: misc
+description: |-
+  I heard that you guys really liked SMS so I thought we could have a small call to debrief?
+points:
+  min: 100
+  max: 500
+flags:
+  - "EPFL{I-T0LD-YOU-TO-WR1T3-IT-DOWN263917133799}"
+files:
+  - chall.pcap

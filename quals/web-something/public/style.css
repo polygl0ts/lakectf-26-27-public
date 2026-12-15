@@ -1,0 +1,594 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f0e0c;
+  --text: #ece6da;
+  --muted: #8a8377;
+  --line: #34302a;
+  --gold: #d9a441;
+  --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  background: var(--bg);
+  scrollbar-color: var(--line) var(--bg);
+}
+
+body {
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  max-width: 680px;
+  color: var(--text);
+  font: 16px/1.7 var(--sans);
+
+  /* index: vertical title beside the form */
+  &:has(> form) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5rem;
+    align-items: start;
+    max-width: 880px;
+  }
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* these styles come from the page being opened: a post slides in from the right, the form slides back in from the left */
+:root {
+  --slide: 2rem;
+
+  &:has(> body > form) {
+    --slide: -2rem;
+  }
+}
+
+/* the title on the left morphs between the big heading and the small margin mark */
+header h1,
+.mark {
+  view-transition-name: title;
+}
+
+::view-transition-group(title) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* the content on the right slides out and in */
+form {
+  view-transition-name: form;
+  view-transition-class: content;
+}
+
+article {
+  view-transition-name: post;
+  view-transition-class: content;
+}
+
+::view-transition-old(*.content) {
+  animation: page-out 0.18s ease-in both;
+}
+
+::view-transition-new(*.content) {
+  animation: page-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+}
+
+/* everything else (back link, subtitle) just fades */
+::view-transition-old(root) {
+  animation: fade-out 0.18s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: fade-in 0.3s ease-out 0.1s both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    translate: calc(var(--slide) * -1) 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: var(--slide) 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* header */
+header {
+  display: flex;
+  gap: 1rem;
+  position: sticky;
+  top: 4rem;
+
+  /* one character per line; more reliable than vertical writing-mode across CJK fonts */
+  h1 {
+    width: 1em;
+    margin: 0;
+    font: 700 6rem/1.2 var(--serif);
+  }
+
+  p {
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    margin: 0;
+    color: var(--gold);
+    font: 0.75rem var(--mono);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+  }
+}
+
+/* form */
+form {
+  counter-reset: field;
+}
+
+label {
+  display: block;
+  margin: 2.25rem 0 0.25rem;
+  color: var(--muted);
+  font: 0.75rem var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+
+  &:first-child {
+    margin-top: 0.5rem;
+  }
+
+  &::before {
+    counter-increment: field;
+    content: counter(field, decimal-leading-zero) "  ";
+    color: var(--gold);
+  }
+
+  &:has(+ :hover),
+  &:has(+ :focus) {
+    color: var(--text);
+  }
+}
+
+/* underline: a muted base line, with a gold line that draws in from the left on focus */
+input,
+select {
+  --underline: var(--line);
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem 0;
+  background-color: transparent;
+  background-image: linear-gradient(var(--gold), var(--gold)), linear-gradient(var(--underline), var(--underline));
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size:
+    0 1px,
+    100% 1px;
+  border: none;
+  border-radius: 0;
+  color: var(--text);
+  caret-color: var(--gold);
+  font: 1.1rem var(--sans);
+  transition: background-size 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &:hover {
+    --underline: #5b554b;
+  }
+
+  &:focus {
+    outline: none;
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+}
+
+input {
+  &:-webkit-autofill {
+    -webkit-text-fill-color: var(--text);
+    box-shadow: inset 0 0 0 100px var(--bg);
+  }
+
+  /* date */
+  &[type="date"] {
+    cursor: text;
+
+    &::-webkit-calendar-picker-indicator {
+      padding: 0.25rem;
+      opacity: 0.45;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    &:hover::-webkit-calendar-picker-indicator {
+      opacity: 1;
+    }
+
+    &:invalid {
+      color: var(--muted);
+    }
+
+    &:focus {
+      color: var(--text);
+
+      /* tint the white icon gold */
+      &::-webkit-calendar-picker-indicator {
+        opacity: 1;
+        filter: brightness(0) invert(62%) sepia(80%) saturate(330%) hue-rotate(358deg) brightness(0.92);
+      }
+    }
+  }
+}
+
+/* select: fully styled dropdown where supported, native elsewhere */
+select {
+  cursor: pointer;
+
+  option {
+    background: var(--bg);
+  }
+}
+
+@supports (appearance: base-select) {
+  select {
+    appearance: base-select;
+    display: flex;
+    align-items: center;
+
+    &:open {
+      background-size:
+        100% 1px,
+        100% 1px;
+    }
+
+    &::picker-icon {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      margin: 0 0.35rem 0.3rem auto;
+      border: solid var(--muted);
+      border-width: 0 1.5px 1.5px 0;
+      rotate: 45deg;
+      transition:
+        rotate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        margin 0.25s,
+        border-color 0.2s;
+    }
+
+    &:hover::picker-icon {
+      border-color: var(--text);
+    }
+
+    &:open::picker-icon {
+      margin-bottom: -0.3rem;
+      rotate: 225deg;
+      border-color: var(--gold);
+    }
+
+    &::picker(select) {
+      appearance: base-select;
+      margin-top: 0.5rem;
+      padding: 0.35rem;
+      background: #171512;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      box-shadow: 0 20px 40px -10px rgb(0 0 0 / 0.6);
+      opacity: 0;
+      translate: 0 -0.25rem;
+      transition:
+        opacity 0.15s,
+        translate 0.15s,
+        overlay 0.15s allow-discrete,
+        display 0.15s allow-discrete;
+    }
+
+    &::picker(select):popover-open {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    option {
+      padding: 0.6rem 0.75rem;
+      background: transparent;
+      color: var(--text);
+      font: 0.9rem var(--mono);
+      cursor: pointer;
+      transition:
+        background-color 0.15s,
+        color 0.15s;
+
+      &:hover,
+      &:focus-visible {
+        outline: none;
+        background: #24211c;
+      }
+
+      &:checked {
+        color: var(--gold);
+      }
+
+      &::checkmark {
+        order: 1;
+        margin-left: auto;
+        color: var(--gold);
+      }
+
+      &:disabled {
+        color: var(--muted);
+        opacity: 0.5;
+        cursor: not-allowed;
+
+        &:hover {
+          background: transparent;
+        }
+      }
+    }
+  }
+
+  @starting-style {
+    select::picker(select):popover-open {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+}
+
+/* textarea */
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 16rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--text);
+  caret-color: var(--gold);
+  font: 0.9rem/1.6 var(--mono);
+  resize: vertical;
+  scrollbar-color: var(--line) transparent;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+
+  &:hover {
+    border-color: #5b554b;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--gold);
+    background-color: #13120f;
+  }
+}
+
+/* the golden cudgel: a solid key with a darker edge that presses down */
+button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.5rem;
+  min-width: 16rem;
+  margin: 2.5rem 0 0 auto;
+  padding: 1.1rem 1.25rem;
+  background: var(--gold);
+  border: none;
+  border-radius: 2px;
+  box-shadow: 0 4px 0 #8a6224;
+  color: var(--bg);
+  font: 600 0.85rem var(--mono);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s,
+    translate 0.15s;
+
+  &::after {
+    content: "\2192";
+    font-size: 1.1rem;
+    letter-spacing: 0;
+    transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* rises off its edge, ready to be pressed */
+  &:hover {
+    background: #e3ae4b;
+    box-shadow: 0 7px 0 #8a6224;
+    translate: 0 -3px;
+
+    &::after {
+      translate: 0.35rem 0;
+    }
+  }
+
+  &:active {
+    background: #cf9a3c;
+    box-shadow: 0 0 0 #8a6224;
+    translate: 0 4px;
+    transition-duration: 0.05s;
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 6px;
+  }
+}
+
+/* post */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 3.5rem;
+  color: var(--muted);
+  font: 0.75rem var(--mono);
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+
+  &::before {
+    content: "\2190";
+    font-size: 1rem;
+    letter-spacing: 0;
+    transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--gold);
+
+    &::before {
+      translate: -0.35rem 0;
+    }
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 4px;
+  }
+}
+
+/* small title in the margin; no insets, so it sits where the article starts */
+.mark {
+  position: absolute;
+  width: 1em;
+  margin: 0.4rem 0 0 -3.5rem;
+  color: var(--gold);
+  font: 1rem/1.2 var(--serif);
+
+  &::before {
+    content: "\4E03\5341\4E8C\8B8A";
+  }
+}
+
+article {
+  position: relative;
+  overflow-wrap: anywhere;
+
+  > h1:first-child {
+    margin: 0;
+    font: 700 3rem/1.15 var(--serif);
+  }
+
+  > time,
+  > .status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0 3rem;
+    color: var(--gold);
+    font: 0.75rem var(--mono);
+    letter-spacing: 0.2em;
+
+    &::before {
+      content: "";
+      width: 2rem;
+      height: 1px;
+      background: currentColor;
+    }
+  }
+
+  a {
+    color: var(--gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition:
+      color 0.2s,
+      text-decoration-color 0.2s;
+
+    &:hover {
+      color: var(--text);
+      text-decoration-color: var(--gold);
+    }
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  blockquote {
+    margin: 2rem 0;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--gold);
+    font: italic 1.25rem/1.5 var(--serif);
+  }
+
+  pre,
+  code {
+    font-family: var(--mono);
+    font-size: 0.875em;
+  }
+
+  code {
+    color: var(--gold);
+  }
+
+  pre {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    overflow-x: auto;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 3rem 0;
+  }
+}
+
+@media (max-width: 720px) {
+  body:has(> form) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  header {
+    position: static;
+    flex-direction: column;
+
+    h1 {
+      width: auto;
+      font-size: 3.5rem;
+    }
+
+    p {
+      writing-mode: horizontal-tb;
+    }
+  }
+
+  .mark {
+    display: none;
+  }
+}

@@ -1,0 +1,47 @@
+name: sagejs
+author: j0r1an
+category: web
+description: |-
+  What could possibly go wrong in this official [sagejs](https://github.com/sagemathinc/sagejs)
+  app, they even have their very own HTML sanitizer!
+
+  > ## ⛳ Note:
+  > This is a **golf challenge**: teams are ranked by their shortest successful longest payload length, and points are awarded by rank ([formula](https://www.desmos.com/calculator/3ropwnyjvo)). Tied teams receive the average of the point reward for each rank they occupy.
+  > After a successful admin bot submission, `LONGEST PAYLOAD LENGTH` is that submission's result and `PERSONAL BEST` is your team's best result so far.
+
+  > **PS.** You can use my [admin-bot-cli](https://github.com/JorianWoltjer/rctf/tree/admin-bot-local/apps/admin-bot-cli) to test the admin bot locally. This is an alpha version, so please give feedback!
+points:
+  min: 0
+  max: 500
+flags: [] # see https://rctf.osec.io/admin/scoring/#dynamic
+tiebreakEligible: false
+scoring:
+  kind: dynamic
+files:
+  - web-sagejs_handout.zip
+admin_bot: admin-bot.ts
+instancer:
+  instancer: i01
+  timeoutMilliseconds: 1800000
+  extendable: true
+  expose:
+    - kind: https
+      hostPrefix: sagejs
+      containerName: app
+      containerPort: 8000
+      title: "Web"
+  config:
+    services:
+      app:
+        build: .
+        networks: [internal]
+        read_only: true
+        tmpfs:
+          /run: "rw,noexec,nosuid,nodev,size=1m,uid=101,gid=101"
+          /var/cache/nginx: "rw,noexec,nosuid,nodev,size=4m,uid=101,gid=101"
+        mem_limit: 64m
+        cpus: 0.25
+        pids_limit: 32
+    networks:
+      internal:
+        internal: true

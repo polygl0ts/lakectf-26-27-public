@@ -1,0 +1,41 @@
+name: something
+author: j0r1an
+category: web
+description: |-
+  A classic HTML viewer, you can even set your own CSP in this one!
+
+  > **PS.** You can use my [admin-bot-cli](https://github.com/JorianWoltjer/rctf/tree/admin-bot-local/apps/admin-bot-cli) to test the admin bot locally. This is an alpha version, so please give feedback!
+points:
+  min: 100
+  max: 500
+flags:
+  - dynamic: "EPFL{y0U_C4N_D0_4_L0T_W1Th_S0M3._4Ls0_Surpr1S3_Js_J41L}"
+files:
+  - web-something_handout.zip
+admin_bot: admin-bot.ts
+instancer:
+  instancer: i02
+  timeoutMilliseconds: 1800000
+  extendable: true
+  expose:
+    - kind: https
+      hostPrefix: something
+      containerName: app
+      containerPort: 3000
+      title: "Web"
+  config:
+    services:
+      app:
+        build: .
+        environment:
+          FLAG: "${RCTF_FLAG}"
+        networks: [internal]
+        read_only: true
+        tmpfs:
+          /tmp: "rw,noexec,nosuid,nodev,size=16m"
+        mem_limit: 128m
+        cpus: 0.5
+        pids_limit: 64
+    networks:
+      internal:
+        internal: true

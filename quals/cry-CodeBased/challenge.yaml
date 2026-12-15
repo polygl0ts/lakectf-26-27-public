@@ -1,0 +1,13 @@
+name: "Code Based"
+author: KLPP
+category: crypto
+description: |-
+  GRS codes are very based!
+flags:
+  - "EPFL{still_made_it_in_time_be61b0354700b4a21ebb}"
+files:
+  - main.sage
+  - output.py
+points:
+  min: 100
+  max: 500

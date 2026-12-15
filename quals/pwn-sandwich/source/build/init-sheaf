@@ -1,0 +1,15 @@
+#!/bin/sh
+export PATH=/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs dev /dev
+mkdir -p /tmp; chmod 1777 /tmp
+insmod /sheafprobe.ko
+dmesg | grep SHEAFPROBE
+echo "=== maple_node / vm_area_struct / kmalloc-512 from slabinfo ==="
+awk 'NR>2 && ($1=="maple_node" || $1=="vm_area_struct" || $1=="kmalloc-512") \
+     {printf "%-18s active=%-7s num=%-7s objsize=%s\n", $1, $2, $3, $4}' /proc/slabinfo
+echo "=== probe, uid 1000 under the challenge seccomp filter ==="
+/launch /sheaftest ARGS
+echo "SHEAF-DONE"
+poweroff -f

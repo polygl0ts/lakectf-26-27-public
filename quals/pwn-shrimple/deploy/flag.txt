@@ -1,0 +1,1 @@
+/home/lamb/code/lakectf-26-27-internal/quals/pwn-shrimple/deploy/../source/flag.txt

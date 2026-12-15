@@ -1,0 +1,14 @@
+services:
+  monkey:
+    build: .
+    ports:
+      - "127.0.0.1:${MONKEY_PORT:-18080}:8080"
+    environment:
+      FLAG: "${FLAG:-EPFL{go_monkey_on_server}}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: 1.0
+    pids_limit: 32

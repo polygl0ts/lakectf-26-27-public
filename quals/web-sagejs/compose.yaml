@@ -1,0 +1,9 @@
+services:
+  challenge:
+    build: .
+    ports:
+      - '8000:8000'
+    read_only: true
+    tmpfs:
+      - /run:rw,noexec,nosuid,nodev,size=1m,uid=101,gid=101
+      - /var/cache/nginx:rw,noexec,nosuid,nodev,size=4m,uid=101,gid=101

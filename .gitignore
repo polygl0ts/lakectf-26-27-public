@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+images.json
+key.txt
+.DS_Store
+.cache

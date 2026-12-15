@@ -1,0 +1,4 @@
+{
+    "rctf_challenge_id": "cry-set-the-setsum-sum",
+    "scoring_type": {"Score": {"kind": "Minimize", "base_points": 250, "max_extra_points": 500, "decay": 1}}
+}

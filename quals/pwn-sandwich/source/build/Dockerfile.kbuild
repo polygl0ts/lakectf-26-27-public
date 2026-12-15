@@ -1,0 +1,10 @@
+FROM debian:trixie
+
+RUN dpkg --add-architecture arm64 && apt-get update && apt-get install -y --no-install-recommends \
+        build-essential flex bison libelf-dev libssl-dev bc cpio xz-utils \
+        kmod wget ca-certificates git dwarves python3 zlib1g-dev \
+        gcc-aarch64-linux-gnu libc6-dev-arm64-cross \
+        busybox-static \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work

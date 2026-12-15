@@ -1,0 +1,14 @@
+#!/bin/sh
+export PATH=/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs dev /dev
+insmod /npu.ko
+insmod /recon.ko
+echo "=== KALLSYMS ==="
+grep -E ' (modprobe_path|idt_table|_text|_stext|_etext|init_task|poweroff_work_func)$' /proc/kallsyms
+echo "=== DMESG RECON/npu ==="
+dmesg | grep -E 'RECON|npu:' 
+echo "=== kptr_restrict ==="; cat /proc/sys/kernel/kptr_restrict
+echo "RECON-DONE"
+poweroff -f

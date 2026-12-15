@@ -1,0 +1,31 @@
+name: "monkeyVM"
+author: skuuk
+category: pwn
+description: |
+
+  Help Wukong escape make system calls!
+
+  Don't forget your map: https://github.com/polygl0ts/lakectf-25-26-public/tree/main/finals/pwn-navivm
+
+points:
+  min: 100
+  max: 500
+flags:
+  - "EPFL{imsorry_i_like_this_meme_too_much}"
+files:
+  - Dockerfile
+  - compose.yaml
+  - chal
+  - chal.c
+  - hint
+  - vdso.so
+service:
+  build: .
+  port: 5003
+  environment:
+    JAIL_CONNS: "1000"
+    JAIL_CONNS_PER_IP: "500"
+    JAIL_TIME: "300"
+    JAIL_MEM: "100M"
+    JAIL_CPU: "1000"
+    JAIL_PIDS: "10"

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monkey Core</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #282d25; background: #f6f5ee; }
+  body { max-width: 740px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-size: 2rem; margin-bottom: 8px; }
+  p { line-height: 1.6; color: #555d50; }
+  form { margin: 28px 0; padding: 20px; border: 1px solid #d8ddcf; border-radius: 8px; background: white; }
+  label { display: block; font-weight: 600; margin-bottom: 12px; }
+  .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+  input { max-width: 100%; }
+  button { background: #365b32; color: white; padding: 10px 22px; border: 0; border-radius: 5px; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  input:focus-visible, button:focus-visible { outline: 3px solid #b69536; outline-offset: 4px; }
+  #status { min-height: 26px; color: #365b32; }
+  #status.error { color: #9b2828; }
+  .table-wrap { overflow-x: auto; border: 1px solid #d8ddcf; border-radius: 8px; background: white; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  caption { padding: 16px; text-align: left; font-weight: 600; }
+  th, td { padding: 9px 16px; border-top: 1px solid #eaede4; }
+  th { font-size: .85rem; color: #555d50; }
+  td { font-family: ui-monospace, monospace; font-size: .95rem; }
+  .note { font-size: .85rem; }
+</style>
+<main>
+  <h1><span aria-hidden="true">🐒</span> Monkey Core</h1>
+  <p>Hee Hee hor Hor!!! Even with the heavens blocking us monkey's can monkey together!!!</p>
+  <form id="upload-form">
+    <label for="binary">Binary</label>
+    <div class="controls">
+      <input id="binary" name="binary" type="file" accept=".bin,application/octet-stream" required>
+      <button id="run" type="submit" disabled>Run</button>
+    </div>
+    <p class="note">Bin file pls he he hor hor</p>
+  </form>
+  <p id="status" role="status" aria-live="polite">Choose a .bin file to begin.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Output memory · 0x10010F00–0x10010F3F</caption>
+      <thead><tr><th scope="col">Address</th><th scope="col">Hexadecimal</th><th scope="col">Unsigned decimal</th></tr></thead>
+      <tbody id="output"></tbody>
+    </table>
+  </div>
+  <p class="note">Each row is a little-endian 32-bit word in your monkey’s private memory. Results appear after execution.</p>
+</main>
+<script>
+const form = document.querySelector('#upload-form');
+const fileInput = document.querySelector('#binary');
+const runButton = document.querySelector('#run');
+const statusLine = document.querySelector('#status');
+const output = document.querySelector('#output');
+let running = false;
+
+function render(words = null) {
+  output.replaceChildren();
+  for (let i = 0; i < 16; i++) {
+    const row = document.createElement('tr');
+    const value = words ? words[i] >>> 0 : null;
+    const cells = ['0x' + (0x10010f00 + i * 4).toString(16).toUpperCase(),
+      value === null ? '—' : '0x' + value.toString(16).padStart(8, '0').toUpperCase(),
+      value === null ? '—' : String(value)];
+    for (const text of cells) {
+      const cell = document.createElement('td');
+      cell.textContent = text;
+      row.append(cell);
+    }
+    output.append(row);
+  }
+}
+
+fileInput.addEventListener('change', () => {
+  render();
+  statusLine.className = '';
+  statusLine.textContent = fileInput.files.length ? 'Ready to run.' : 'Choose a .bin file to begin.';
+  runButton.disabled = running || !fileInput.files.length;
+});
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (running) return;
+  const file = fileInput.files[0];
+  if (!file) return;
+  render();
+  statusLine.className = '';
+  if (!file.size || file.size > 16384 || file.size % 4) {
+    statusLine.className = 'error';
+    statusLine.textContent = 'Choose a non-empty binary of at most 16 KiB, with a size divisible by 4.';
+    return;
+  }
+  running = true;
+  runButton.disabled = true;
+  fileInput.disabled = true;
+  statusLine.textContent = 'Running…';
+  try {
+    const response = await fetch('/api/run', {
+      method: 'POST', headers: {'Content-Type': 'application/octet-stream'},
+      body: file, signal: AbortSignal.timeout(12000)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Run failed.');
+    render(result.output);
+    statusLine.className = result.status === 'halted' ? '' : 'error';
+    statusLine.textContent = `${result.status === 'halted' ? 'Halted' : result.status === 'limit' ? 'Limit reached' : 'Fault'} after ${result.cycles.toLocaleString()} ticks${result.error ? ': ' + result.error : '.'}`;
+  } catch (error) {
+    statusLine.className = 'error';
+    statusLine.textContent = error.name === 'TimeoutError' ? 'The request timed out. Try again.' : error.message;
+  } finally {
+    running = false;
+    fileInput.disabled = false;
+    runButton.disabled = !fileInput.files.length;
+  }
+});
+render();
+</script>
+</html>

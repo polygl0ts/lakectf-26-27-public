@@ -1,0 +1,25 @@
+name: "shrimple"
+author: k4lizen
+category: pwn
+description: |
+  While going through the jungle Wukong stumbled on a pond with a cute shrimp.
+
+  He looks at it, amused, and thinks: "looks shrimple"
+points:
+  min: 100
+  max: 500
+flags:
+  - "EPFL{you-fool-you-really-thought-i-ran-out-of-ascii-budget}"
+files:
+  - shrimple.tar.gz
+service:
+  build: .
+  port: 5006
+  environment:
+    JAIL_CONNS: "12"
+    JAIL_CONNS_PER_IP: "1"
+    JAIL_TIME: "6300"
+    JAIL_MEM: "768M"
+    JAIL_CPU: "1000"
+    JAIL_PIDS: "32"
+    JAIL_TMP_SIZE: "32M"

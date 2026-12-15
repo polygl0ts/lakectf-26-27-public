@@ -1,0 +1,16 @@
+<script>
+  const HOST = "{{ host }}";
+  const SOME_ID = "{{ some_id }}";
+
+  const blob = new Blob([`
+    <script>
+      setTimeout(() => {
+        location.href = "${HOST}/render/${SOME_ID}";
+      }, 1000);
+    <\/script>
+  `], { type: "text/html" });
+  w = window.open(URL.createObjectURL(blob), "", "popup");
+  location.href = HOST + "?" + new URLSearchParams({
+    html: {{ payload | tojson }},
+  });
+</script>

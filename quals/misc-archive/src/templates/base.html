@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#222222">
+    <meta name="description" content="Save a copy of a web page.">
+    <link rel="icon" href="{{ url_for('static', filename='archive-favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='archive.css') }}">
+    {% block head %}<title>Archive</title>{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <a class="ia-brand" href="/" aria-label="Web Archive home">
+            <img class="ia-brand-building" src="{{ url_for('static', filename='ia-logo.svg') }}" alt="">
+            <img class="ia-brand-name" src="{{ url_for('static', filename='ia-wordmark.svg') }}" alt="Journey Archive">
+        </a>
+        <a class="media-link" href="/" aria-current="page">
+            <img src="{{ url_for('static', filename='ia-web.svg') }}" alt="">
+            <span>WEB</span>
+        </a>
+        {% if session.directory %}
+        <span class="header-session">ACTIVE SESSION</span>
+        {% endif %}
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-list" aria-live="polite">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+                <span aria-hidden="true">{% if category == 'success' %}✓{% else %}!{% endif %}</span>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='archive.js') }}" defer></script>
+</body>
+</html>

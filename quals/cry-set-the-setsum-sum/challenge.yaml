@@ -1,0 +1,22 @@
+name: "Set the Setsum sum"
+author: Robin_Jadoul
+category: crypto
+description: |
+  If you claim it's a cryptographic digest, I want to make sure.
+points:
+  min: 0
+  max: 750
+flags: [] # see https://rctf.osec.io/admin/scoring/#dynamic
+tiebreakEligible: false
+scoring:
+  kind: dynamic
+files:
+  - handout.zip
+service:
+  build: .
+  port: 5005
+  environment:
+    JAIL_CONNS: "64"
+    JAIL_CONNS_PER_IP: "2"
+    JAIL_ENV_SCORER_URL: "10.13.37.3:3101"
+    JAIL_ENV_SCORER_SECRET: "${SCORER_SECRET}"

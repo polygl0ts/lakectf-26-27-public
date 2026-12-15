@@ -1,0 +1,36 @@
+services:
+  scorer:
+    build: .
+    restart: unless-stopped
+    environment:
+      SCORER_SECRET: ${SCORER_SECRET:?SCORER_SECRET must be set}
+      RCTF_BASE_URL: ${RCTF_BASE_URL:-http://rctf}
+      SCORER_CONFIG_DIR: /config
+      # JSON map of challenge id to webhook secret, e.g.
+      # {"web-sagejs":"...","cry-set-the-setsum-sum":"..."}
+      KOTH_DYNAMIC_SECRETS: ${KOTH_DYNAMIC_SECRETS:?KOTH_DYNAMIC_SECRETS must be set}
+      # Required because cry-set-the-setsum-sum uses Score scoring.
+      END_TIME_MS: ${END_TIME_MS:?END_TIME_MS must be set}
+    ports:
+      - 127.0.0.1:${SCORER_PORT:-3000}:3000
+    healthcheck:
+      # The HTTP listener only binds after the config and database are ready.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3000"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    volumes:
+      - ./config.d:/config:ro
+      # v2: the results schema is incompatible with the single-challenge one.
+      - sagejs-scorer-data-v2:/data
+    networks:
+      - rctf
+
+volumes:
+  sagejs-scorer-data-v2:
+
+networks:
+  rctf:
+    name: rctf_network
+    external: true

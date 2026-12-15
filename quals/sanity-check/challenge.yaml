@@ -1,0 +1,16 @@
+name: "sanity-check"
+author: k4lizen
+category: sanity
+description: |
+  I didn't realize the cruciality of this challenge, but like half the teams aren't on the discord server yet, so.
+
+  Get the flag from the announcements of the private discord server called "LakeCTF Quals 2026", the invite to which
+  you got in your invitational email.
+
+  And obviously make sure to give this to your team!
+
+points:
+  min: 100
+  max: 500
+flags:
+  - "EPFL{alright-alright-you-are-sane!}"

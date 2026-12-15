@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block head %}<title>Archive</title>{% endblock %}
+
+{% block content %}
+<section class="wayback-hero welcome">
+    <p class="hero-kicker">Save a copy of a web page to your own archive.</p>
+    <div class="wayback-console">
+        <img class="wayback-wordmark" src="{{ url_for('static', filename='wayback-machine.svg') }}" alt="Wayback to the West">
+        <div class="hero-control">
+            <form action="/start" method="post">
+                <button class="wayback-button" type="submit">
+                    <img src="{{ url_for('static', filename='ia-web.svg') }}" alt="">
+                    <span class="button-label" data-loading="Opening…">Open archive</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="archive-overview" aria-labelledby="archive-heading">
+    <div class="library-mark" aria-hidden="true">
+        <img src="{{ url_for('static', filename='ia-library.svg') }}" alt="">
+    </div>
+    <div class="overview-copy">
+        <h1 id="archive-heading">Web Archive saves pages from the Internet.</h1>
+        <p>Start a session, enter a URL, and keep a local copy of the page and its files.</p>
+        <div class="archive-steps" aria-label="How it works">
+            <div>
+                <span class="step-icon step-open" aria-hidden="true">1</span>
+                <strong>Open</strong>
+                <span>Start an archive</span>
+            </div>
+            <div>
+                <span class="step-icon step-save" aria-hidden="true">2</span>
+                <strong>Save</strong>
+                <span>Enter a web address</span>
+            </div>
+            <div>
+                <span class="step-icon step-close" aria-hidden="true">3</span>
+                <strong>Close</strong>
+                <span>End the session</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
